@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VendiCare — Smart Healthcare Vending Solutions</title>
+  <meta name="description" content="VendiCare provides intelligent vending solutions for healthcare facilities across Australia. Accessible, compliant, always-on." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09100f;
+      --bg-alt:    #0f1a18;
+      --bg-card:   #111e1c;
+      --surface:   #162220;
+      --border:    rgba(52,211,153,0.12);
+      --teal:      #34d399;
+      --teal-dim:  #1a9e6e;
+      --teal-glow: rgba(52,211,153,0.18);
+      --white:     #f0faf6;
+      --muted:     #7a9e94;
+      --body:      #b8d4cc;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius:    12px;
+      --max:       1200px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9,16,15,0.72);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--teal);
+      color: #09100f !important;
+      padding: 8px 22px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(52,211,153,0.14) 0%, transparent 70%);
+      top: -100px; right: -150px;
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(52,211,153,0.08) 0%, transparent 70%);
+      bottom: 0; left: 10%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-glow);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    h1 .accent { color: var(--teal); }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--body);
+      max-width: 480px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #09100f;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 32px rgba(52,211,153,0.3);
+      font-family: var(--font-body);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(52,211,153,0.4);
+    }
+
+    .btn-ghost {
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--teal);
+      background: var(--teal-glow);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .uptime-bar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+    .uptime-dot {
+      width: 8px; height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    .uptime-text { font-size: 0.82rem; color: var(--muted); }
+    .uptime-text strong { color: var(--white); }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 100px 48px; position: relative; }
+
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      color: var(--body);
+      max-width: 560px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 60px;
+    }
+
+    /* ─── SOLUTIONS ─── */
+    #solutions { background: var(--bg-alt); }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .solution-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .solution-card:hover {
+      border-color: var(--teal-dim);
+      transform: translateY(-4px);
+    }
+    .solution-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--teal-glow), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .solution-card:hover::after { opacity: 1; }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      background: var(--teal-glow);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding-top: 20px;
+    }
+
+    .step-num {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--bg-card);
+      margin-bottom: 16px;
+      counter-increment: step;
+    }
+
+    .step-line {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+    .step:last-child .step-line { display: none; }
+
+    .step-title {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--bg-alt); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .stars {
+      color: var(--teal);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: var(--body);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #09100f;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--white);
+      display: block;
+    }
+    .author-role { font-size: 0.75rem; color: var(--muted); }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 16px; }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-icon {
+      width: 36px; height: 36px;
+      background: var(--teal-glow);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contact-detail-text strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+    .contact-detail-text span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Form */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--teal-dim);
+      box-shadow: 0 0 0 3px rgba(52,211,153,0.1);
+    }
+    select option { background: var(--bg-card); }
+
+    textarea { min-height: 120px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--teal);
+      color: #09100f;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 0 32px rgba(52,211,153,0.25);
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(52,211,153,0.4);
+    }
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Status messages */
+    #form-status {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      display: none;
+    }
+    #form-status.success {
+      display: block;
+      background: rgba(52,211,153,0.12);
+      border: 1px solid rgba(52,211,153,0.3);
+      color: var(--teal);
+    }
+    #form-status.error {
+      display: block;
+      background: rgba(239,68,68,0.12);
+      border: 1px solid rgba(239,68,68,0.3);
+      color: #f87171;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 48px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--teal); }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--teal); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up:nth-child(1) { transition-delay: 0.05s; }
+    .fade-up:nth-child(2) { transition-delay: 0.12s; }
+    .fade-up:nth-child(3) { transition-delay: 0.19s; }
+    .fade-up:nth-child(4) { transition-delay: 0.26s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { display: none; }
+      .solutions-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step-line { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 32px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Vendi<span>Care</span></a>
+  <ul class="nav-links">
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🇦🇺 Trusted Across Australia</div>
+      <h1>Healthcare Vending,<br><span class="accent">Reimagined.</span></h1>
+      <p class="hero-desc">VendiCare delivers intelligent, compliant vending solutions to hospitals, aged care facilities, and clinics — keeping essential supplies accessible around the clock.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request a Demo</a>
+        <a href="#solutions" class="btn-ghost">Our Solutions →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">99.9%</div>
+            <div class="stat-label">Uptime SLA</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Facilities Served</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Remote Monitoring</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">TGA</div>
+            <div class="stat-label">Compliant</div>
+          </div>
+        </div>
+        <div class="uptime-bar">
+          <div class="uptime-dot"></div>
+          <div class="uptime-text"><strong>All systems operational</strong> — Last restocked 2h ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <div class="section-inner">
+    <p class="section-label">What We Do</p>
+    <h2>Built for Healthcare Environments</h2>
+    <p class="section-desc">From emergency PPE to patient comfort supplies, VendiCare units are engineered for the demands of clinical environments.</p>
+
+    <div class="solutions-grid">
+      <div class="solution-card fade-up">
+        <div class="card-icon">🏥</div>
+        <div class="card-title">Hospital Grade Units</div>
+        <p class="card-desc">Stainless enclosures rated for clinical cleaning protocols. RFID staff access, antimicrobial touch surfaces, and TGA-compliant dispensing.</p>
+      </div>
+      <div class="solution-card fade-up">
+        <div class="card-icon">📡</div>
+        <div class="card-title">Real-Time Monitoring</div>
+        <p class="card-desc">Cloud-connected dashboard tracks inventory, temperature, and machine health 24/7. Automated low-stock alerts hit your inbox before you run out.</p>
+      </div>
+      <div class="solution-card fade-up">
+        <div class="card-icon">🔒</div>
+        <div class="card-title">Controlled Substance Cabinets</div>
+        <p class="card-desc">Audit-logged dispensing with dual authentication. Every transaction is timestamped and stored securely, keeping you compliant with state regulations.</p>
+      </div>
+      <div class="solution-card fade-up">
+        <div class="card-icon">🧴</div>
+        <div class="card-title">Aged Care Solutions</div>
+        <p class="card-desc">Resident-friendly interfaces with large buttons, photo prompts, and dignity-focused design. Configurable product access per care plan.</p>
+      </div>
+      <div class="solution-card fade-up">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Usage Analytics</div>
+        <p class="card-desc">Monthly reports on consumption trends, peak demand periods, and cost-per-use benchmarks to help procurement make smarter decisions.</p>
+      </div>
+      <div class="solution-card fade-up">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Full-Service Support</div>
+        <p class="card-desc">Same-day callout for metro areas, next-day regional. Our technicians are trained to work in live clinical environments without disruption.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <p class="section-label">The Process</p>
+    <h2>Up and Running in Days</h2>
+    <p class="section-desc">We handle everything from site assessment to staff training. Most installs are live within a week of sign-off.</p>
+
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-line"></div>
+        <div class="step-title">Site Assessment</div>
+        <p class="step-desc">Our team visits your facility, maps traffic flow, and recommends optimal placement for maximum accessibility.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">02</div>
+        <div class="step-line"></div>
+        <div class="step-title">Custom Configuration</div>
+        <p class="step-desc">We configure product selections, access controls, and pricing to your facility's exact requirements and patient demographics.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">03</div>
+        <div class="step-line"></div>
+        <div class="step-title">Installation & Training</div>
+        <p class="step-desc">Installation outside business hours to minimise disruption. Full staff training included — online resources available post-install.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">04</div>
+        <div class="step-line"></div>
+        <div class="step-title">Ongoing Partnership</div>
+        <p class="step-desc">Regular restocking, proactive maintenance, and quarterly reviews to keep your setup performing at its best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-label">Client Voices</p>
+    <h2>What Facilities Are Saying</h2>
+    <p class="section-desc">From large public hospitals to boutique aged care homes, our clients trust VendiCare to keep supplies flowing.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Stock-outs in our ICU were a constant headache before VendiCare. Now we get alerts before we're low, and the analytics have helped us cut waste by 23%."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div>
+            <span class="author-name">Sandra L.</span>
+            <span class="author-role">NUM, Westmead Hospital</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The aged care cabinet has been a game-changer for resident dignity. Staff love it, and families have noticed the difference in how we manage personal care products."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MT</div>
+          <div>
+            <span class="author-name">Michelle T.</span>
+            <span class="author-role">Director of Care, BlueCross Aged Care</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"VendiCare's team installed three units across our campus over a single weekend. Zero disruption to patient care. Service since has been equally impressive."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JA</div>
+          <div>
+            <span class="author-name">James A.</span>
+            <span class="author-role">Facilities Manager, Epworth HealthCare</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Get In Touch</p>
+        <h2>Let's Talk About Your Facility</h2>
+        <p class="section-desc" style="margin-bottom:40px;">Whether you need one unit or a campus-wide rollout, we're ready to help. Fill out the form and we'll come back to you within one business day.</p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>info@vendicare.com.au</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>Service Area</strong>
+            <span>All states & territories, Australia</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail-text">
+            <strong>Business Hours</strong>
+            <span>Mon–Fri 8am–6pm AEST<br>24/7 emergency support for active clients</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card">
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="jane@hospital.com.au" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="0400 000 000" />
+              </div>
+              <div class="form-group">
+                <label for="facility-type">Facility Type</label>
+                <select id="facility-type" name="facility_type">
+                  <option value="">Select type…</option>
+                  <option>Public Hospital</option>
+                  <option>Private Hospital</option>
+                  <option>Aged Care Facility</option>
+                  <option>Medical Centre / GP</option>
+                  <option>Day Surgery</option>
+                  <option>Pathology / Radiology</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="facility-name">Facility Name</label>
+              <input type="text" id="facility-name" name="facility_name" placeholder="e.g. Royal Melbourne Hospital" />
+            </div>
+            <div class="form-group">
+              <label for="message">How Can We Help?</label>
+              <textarea id="message" name="message" placeholder="Tell us about your facility, current challenges, or what you're looking for…"></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="submit-btn">
+              Send Message →
+            </button>
+          </form>
+          <div id="form-status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Vendi<span>Care</span></div>
+    <p class="footer-copy">© 2025 VendiCare Pty Ltd. ABN XX XXX XXX XXX. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ─── CONTACT FORM → RESEND API ───
+  // NOTE: This exposes the Resend API key in client-side JS.
+  // For production, proxy this through a backend or serverless function.
+  const RESEND_API_KEY = 're_7VBXbofZ_PKwiUuAyaTRSz4Q8HN7fU2zh';
+
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const statusEl = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form));
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    statusEl.className = '';
+    statusEl.style.display = 'none';
+
+    const emailBody = `
+      <div style="font-family:sans-serif;max-width:600px;color:#1a1a1a;">
+        <h2 style="color:#059669;margin-bottom:24px;">New VendiCare Enquiry</h2>
+        <table style="width:100%;border-collapse:collapse;">
+          <tr><td style="padding:8px 0;color:#666;width:140px;vertical-align:top;"><strong>Name</strong></td><td style="padding:8px 0;">${data.name || '—'}</td></tr>
+          <tr><td style="padding:8px 0;color:#666;vertical-align:top;"><strong>Email</strong></td><td style="padding:8px 0;">${data.email || '—'}</td></tr>
+          <tr><td style="padding:8px 0;color:#666;vertical-align:top;"><strong>Phone</strong></td><td style="padding:8px 0;">${data.phone || '—'}</td></tr>
+          <tr><td style="padding:8px 0;color:#666;vertical-align:top;"><strong>Facility Type</strong></td><td style="padding:8px 0;">${data.facility_type || '—'}</td></tr>
+          <tr><td style="padding:8px 0;color:#666;vertical-align:top;"><strong>Facility Name</strong></td><td style="padding:8px 0;">${data.facility_name || '—'}</td></tr>
+          <tr><td style="padding:8px 0;color:#666;vertical-align:top;"><strong>Message</strong></td><td style="padding:8px 0;white-space:pre-wrap;">${data.message || '—'}</td></tr>
+        </table>
+        <hr style="margin:24px 0;border:none;border-top:1px solid #e5e7eb;">
+        <p style="color:#999;font-size:12px;">Sent via VendiCare website contact form</p>
+      </div>
+    `;
+
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: 'VendiCare Website <onboarding@resend.dev>',
+          to: ['info@vendicare.com.au'],
+          reply_to: data.email,
+          subject: `New Enquiry from ${data.name} — ${data.facility_type || 'VendiCare Website'}`,
+          html: emailBody,
+        }),
+      });
+
+      if (res.ok) {
+        statusEl.textContent = '✓ Message sent! We\'ll be in touch within one business day.';
+        statusEl.className = 'success';
+        form.reset();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${res.status}`);
+      }
+    } catch (err) {
+      console.error('Form error:', err);
+      statusEl.textContent = `Something went wrong: ${err.message}. Please email us directly at info@vendicare.com.au`;
+      statusEl.className = 'error';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message →';
+    }
+  });
+</script>
+</body>
+</html>
